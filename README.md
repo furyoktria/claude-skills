@@ -2,6 +2,10 @@
 
 Three [Agent Skills](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) I use every week, for Claude Code, the Claude apps and any agent that reads `SKILL.md` folders.
 
+<a href="https://furyoktria.github.io/explainers/claude-skills/"><img src="docs/explainer-poster.jpg" width="100%" alt="Watch the 2:35 video tour of claude-skills: what it does, a map of the code, the life of a request, the core ideas and a real run"></a>
+
+**[Watch the 2:35 tour](https://furyoktria.github.io/explainers/claude-skills/)**: what it does, a map of the code, the life of a request, the core ideas and a real run.
+
 | Skill | What it does |
 |---|---|
 | [`bpom-notifikasi-kosmetika`](skills/bpom-notifikasi-kosmetika) | Answers questions about getting a cosmetic product its BPOM notification (izin edar) in Indonesia, from the full text of PerBPOM No. 21 Tahun 2022: who can apply, documents, categories, timelines, renewals and sanctions. For beauty founders, importers and contract manufacturers. |
