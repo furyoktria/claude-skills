@@ -29,7 +29,22 @@ Web products are served to users over a network. That is precisely the trigger c
 
 Blog listicles and "best of" roundups are **not evidence**. They go stale, and repos get relicensed or transferred without the articles ever updating. Origin UI is the standing example: still recommended everywhere as a safe registry, while its actual repository moved and is now AGPL-3.0.
 
-Before adding anything to the registry below, check the source directly:
+Before adding anything to the registry below, and before any `npm install` of a package that is not in it, run the gate:
+
+```bash
+python3 scripts/license_gate.py sonner cmdk @wordpress/components
+python3 scripts/license_gate.py --package-json package.json
+```
+
+It reads the license of the published npm package and the license GitHub detects on the repository, follows a moved repository, and gives one verdict for each package:
+
+- **ALLOW**: the package license is on the allowed list and the repository does not contradict it.
+- **BLOCK**: the package license is not on the allowed list. Do not install it.
+- **REVIEW**: the two sources disagree (`@grafana/ui` is Apache-2.0 on npm, in an AGPL-3.0 repository), the license is not a standard name (`SEE LICENSE IN LICENSE`, `Commercial`), or a source could not be read. Read the license text in full and ask the product owner.
+
+The exit code is 0 only when every package is ALLOW, so it can run in CI. It checks the packages you name, not what they depend on. The path is relative to this skill's folder.
+
+The script does these two lookups. Use them by hand for a library that is not on npm:
 
 ```bash
 curl -sSL "https://api.github.com/repos/OWNER/REPO" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d["full_name"],(d.get("license") or {}).get("spdx_id","NONE"),d["stargazers_count"])'
@@ -131,7 +146,7 @@ All entries verified MIT unless noted. Star counts are a rough liveness signal, 
 
 # Adding to this registry
 
-1. Run the license check above against the real repository, following any redirect.
+1. Run `scripts/license_gate.py` on the package. It must say ALLOW. For REVIEW, read the license in full first and note the date in the row.
 2. Confirm it is not solving a problem an entry above already solves. A second animation library or a second table engine is a net loss, not an addition.
 3. Add the row with its license and star count, and note the date checked if the license needed a fallback lookup.
 4. If it is blocked, record it in the blocked table **with the reason**. A blocked library with no reason gets re-proposed six months later by someone who does not remember why.

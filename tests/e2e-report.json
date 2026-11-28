@@ -1,0 +1,233 @@
+{
+ "when": "2026-11-28 13:01:13 WIB",
+ "result": "PASS",
+ "checks": [
+  {
+   "check": "a project with blocked packages: exit code 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "checks the 8 dependencies, and not the devDependency",
+   "ok": true,
+   "detail": "['@grafana/ui', '@tanstack/react-table', '@wordpress/components', 'ag-grid-enterprise', 'cmdk', 'date-fns', 'jszip', 'sonner']"
+  },
+  {
+   "check": "the result says it is not ok",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "@grafana/ui: reported license equals a direct npm request",
+   "ok": true,
+   "detail": "Apache-2.0 / Apache-2.0"
+  },
+  {
+   "check": "@tanstack/react-table: reported license equals a direct npm request",
+   "ok": true,
+   "detail": "MIT / MIT"
+  },
+  {
+   "check": "@wordpress/components: reported license equals a direct npm request",
+   "ok": true,
+   "detail": "GPL-2.0-or-later / GPL-2.0-or-later"
+  },
+  {
+   "check": "ag-grid-enterprise: reported license equals a direct npm request",
+   "ok": true,
+   "detail": "Commercial / Commercial"
+  },
+  {
+   "check": "cmdk: reported license equals a direct npm request",
+   "ok": true,
+   "detail": "MIT / MIT"
+  },
+  {
+   "check": "date-fns: reported license equals a direct npm request",
+   "ok": true,
+   "detail": "MIT / MIT"
+  },
+  {
+   "check": "jszip: reported license equals a direct npm request",
+   "ok": true,
+   "detail": "(MIT OR GPL-3.0-or-later) / (MIT OR GPL-3.0-or-later)"
+  },
+  {
+   "check": "sonner: reported license equals a direct npm request",
+   "ok": true,
+   "detail": "MIT / MIT"
+  },
+  {
+   "check": "sonner: ALLOW",
+   "ok": true,
+   "detail": "ALLOW; "
+  },
+  {
+   "check": "cmdk: ALLOW",
+   "ok": true,
+   "detail": "ALLOW; repository moved from pacocoursey/cmdk"
+  },
+  {
+   "check": "date-fns: ALLOW",
+   "ok": true,
+   "detail": "ALLOW; GitHub detects no license on the repository. The package license applies"
+  },
+  {
+   "check": "jszip: ALLOW",
+   "ok": true,
+   "detail": "ALLOW; a choice of licenses. Use it under MIT; GitHub detects no license on the repository. The package license applies"
+  },
+  {
+   "check": "@tanstack/react-table: ALLOW",
+   "ok": true,
+   "detail": "ALLOW; "
+  },
+  {
+   "check": "@wordpress/components: BLOCK",
+   "ok": true,
+   "detail": "BLOCK; not on the allowed list"
+  },
+  {
+   "check": "@grafana/ui: REVIEW",
+   "ok": true,
+   "detail": "REVIEW; the package says Apache-2.0, the repository says AGPL-3.0. Read the license text"
+  },
+  {
+   "check": "ag-grid-enterprise: REVIEW",
+   "ok": true,
+   "detail": "REVIEW; not a standard license name. Read the license text"
+  },
+  {
+   "check": "cmdk: the new repository name equals what GitHub answers for the old one",
+   "ok": true,
+   "detail": "dip/cmdk / dip/cmdk"
+  },
+  {
+   "check": "date-fns: says GitHub detects no license",
+   "ok": true,
+   "detail": "NONE"
+  },
+  {
+   "check": "jszip: says which side of the choice to use",
+   "ok": true,
+   "detail": "['a choice of licenses. Use it under MIT', 'GitHub detects no license on the repository. The package license applies']"
+  },
+  {
+   "check": "@grafana/ui: names both licenses",
+   "ok": true,
+   "detail": "['the package says Apache-2.0, the repository says AGPL-3.0. Read the license text']"
+  },
+  {
+   "check": "@wordpress/components: blocked with no repository request",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "--dev adds the LGPL devDependency as BLOCK",
+   "ok": true,
+   "detail": "9"
+  },
+  {
+   "check": "only allowed packages: exit code 0 and a table",
+   "ok": true,
+   "detail": "2 of 2 allowed."
+  },
+  {
+   "check": "a package that is not on npm: REVIEW, exit code 1, no traceback",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "a broken package.json: exit code 2, no traceback",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "packages": [
+  {
+   "package": "@grafana/ui",
+   "version": "13.3.2",
+   "npm_license": "Apache-2.0",
+   "repo": "grafana/grafana",
+   "repo_license": "AGPL-3.0",
+   "verdict": "REVIEW",
+   "notes": [
+    "the package says Apache-2.0, the repository says AGPL-3.0. Read the license text"
+   ]
+  },
+  {
+   "package": "@tanstack/react-table",
+   "version": "9.3.1",
+   "npm_license": "MIT",
+   "repo": "TanStack/table",
+   "repo_license": "MIT",
+   "verdict": "ALLOW",
+   "notes": []
+  },
+  {
+   "package": "@wordpress/components",
+   "version": "45.0.0",
+   "npm_license": "GPL-2.0-or-later",
+   "repo": null,
+   "repo_license": null,
+   "verdict": "BLOCK",
+   "notes": [
+    "not on the allowed list"
+   ]
+  },
+  {
+   "package": "ag-grid-enterprise",
+   "version": "36.3.0",
+   "npm_license": "Commercial",
+   "repo": null,
+   "repo_license": null,
+   "verdict": "REVIEW",
+   "notes": [
+    "not a standard license name. Read the license text"
+   ]
+  },
+  {
+   "package": "cmdk",
+   "version": "1.1.1",
+   "npm_license": "MIT",
+   "repo": "dip/cmdk",
+   "repo_license": "MIT",
+   "verdict": "ALLOW",
+   "notes": [
+    "repository moved from pacocoursey/cmdk"
+   ]
+  },
+  {
+   "package": "date-fns",
+   "version": "4.4.0",
+   "npm_license": "MIT",
+   "repo": "date-fns/date-fns",
+   "repo_license": "NONE",
+   "verdict": "ALLOW",
+   "notes": [
+    "GitHub detects no license on the repository. The package license applies"
+   ]
+  },
+  {
+   "package": "jszip",
+   "version": "3.10.2",
+   "npm_license": "(MIT OR GPL-3.0-or-later)",
+   "repo": "Stuk/jszip",
+   "repo_license": "NOASSERTION",
+   "verdict": "ALLOW",
+   "notes": [
+    "a choice of licenses. Use it under MIT",
+    "GitHub detects no license on the repository. The package license applies"
+   ]
+  },
+  {
+   "package": "sonner",
+   "version": "2.0.8",
+   "npm_license": "MIT",
+   "repo": "emilkowalski/sonner",
+   "repo_license": "MIT",
+   "verdict": "ALLOW",
+   "notes": []
+  }
+ ]
+}
